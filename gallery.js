@@ -8,18 +8,7 @@ const projects=[
  ['cinder','Cinder','Dagger',1,20384,-32,'#582820'],
  ['katana','Flame Katana','Katana & sheath',1,23784,-25,'#46303a'],
  ['twin','Frost Twins','Twin daggers',1,25216,-19,'#2d4051'],
- ['lift','Queue Lift','Lift platform',2],
- ['starfall','Starfall Citadel','Floating lobby',3],
- ['castle','Hogwarts Castle','Castle',3],
- ['cove','Pirate Cove','Island arena',3],
- ['shrine','Summon Shrine','Interior',3],
- ['festival','Festival Town','Arena',3],
- ['hall','The Great Hall','Interior',3],
- ['academy','Hero Academy','Training arena',3],
- ['rally','Rally Club','Sports hall',3],
- ['arcadia','Arcadia','Six halls',3],
- ['cabins','Starfall Village','Cabin lobby',3],
- ['astral','Astral Court','Floating lobby',3]
+ ['lift','Queue Lift','Lift platform',2]
 ].map(([key,title,type,group,count,angle=0,tone])=>({key,title,type,group,count,angle,tone}));
 const features=['cinder','solstice','eclipse'].map(k=>projects.find(p=>p.key===k));
 const img=(p,gray=false)=>'art/'+p.key+(gray?'-clay':'')+'.webp';
@@ -52,7 +41,7 @@ function gallery(){
  return btn;
  }));
 }
-['All models','Weapons','Props','Environments'].forEach((name,i)=>{
+['All models','Weapons','Props'].forEach((name,i)=>{
  const btn=document.createElement('button');
  btn.innerHTML=name+'<span class="count">'+projects.filter(p=>!i||i===p.group).length+'</span>';
  btn.dataset.mode=i;btn.onclick=()=>{filter=i;gallery()};$('#filters').append(btn);
