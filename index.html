@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xaler — 3D Model Portfolio</title>
+<meta name="theme-color" content="#0e0e10">
+<meta name="description" content="Explore Xaler’s 3D weapons, props and game environments. Slide between gray models and finished textures.">
+<meta property="og:title" content="Xaler — 3D Model Portfolio">
+<meta property="og:description" content="Weapons, props and environments for Roblox. Compare the geometry with the finished textures.">
+<meta property="og:image" content="https://xa1ler.github.io/model-portfolio/art/cinder.webp">
+<link rel="icon" href="x.svg">
+<link rel="preload" href="fonts/barlow.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="art/cinder.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script defer src="gallery.js"></script>
+</head>
+<body id="home">
+<svg aria-hidden="true" class="icons" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="compare" viewBox="0 0 24 24"><path d="M12 2v20M9 5H3v14h6m6 0h6V5h-6"/></symbol>
+<symbol id="slide" viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></symbol>
+</defs></svg>
+<header><div class="wrap top">
+<a class="logo" href="#home" aria-label="Xaler home"><img src="x.svg" width="36" height="32" alt="">XALER</a>
+<span class="role">3D Artist</span>
+<nav><a href="#collection">Models</a><button id="bio">About</button><a class="git" href="https://github.com/Xa1ler" target="_blank" rel="noopener">GitHub <svg><use href="#out"/></svg></a></nav>
+</div></header>
+<main>
+<section class="hero" aria-label="Featured models">
+<canvas id="dust" aria-hidden="true"></canvas>
+<div class="wrap feature">
+<div class="caption">
+<div class="kicker"><i></i>Featured model</div>
+<h1 id="featureName">Cinder</h1>
+<p id="info"></p>
+<button id="inspect">Compare views <svg><use href="#compare"/></svg></button>
+</div>
+<button id="showpiece" aria-label="Open featured model"><img id="blade" src="art/cinder.webp" alt="Cinder"></button>
+<div class="carousel">
+<button class="round prev" aria-label="Previous featured model"><svg><use href="#right"/></svg></button>
+<div class="number" aria-live="polite"><b id="num">01</b><span class="meter"><i></i></span>03</div>
+<button class="round next" aria-label="Next featured model"><svg><use href="#right"/></svg></button>
+</div>
+</div></section>
+<section class="wrap collection" id="collection" aria-label="Model gallery">
+<div class="bar">
+<div id="filters" role="group" aria-label="Filter models"></div>
+<div class="modes" id="surface" role="group" aria-label="Gallery material">
+<button data-mode="paint" aria-pressed="true"><i class="ball color"></i>Textured</button>
+<button data-mode="gray" aria-pressed="false"><i class="ball"></i>Gray</button>
+</div></div>
+<div id="grid"></div>
+</section>
+</main>
+<footer class="wrap"><span>© Xaler</span><a href="#home">Back to top <svg><use href="#right"/></svg></a></footer>
+<dialog id="viewer" aria-labelledby="modelname">
+<div class="dhead"><div><h2 id="modelname"></h2><p id="spec"></p></div><button class="round close" aria-label="Close model"><svg><use href="#cross"/></svg></button></div>
+<div class="stage">
+<div class="plate"><img id="plain" alt=""></div>
+<div class="plate front"><img id="paint" alt=""></div>
+<div class="line"><i><svg><use href="#slide"/></svg></i></div>
+<input type="range" min="0" max="100" step="0.1" value="50" aria-label="Comparison divider, gray on the left and textured on the right">
+</div>
+<div class="dbase">
+<button class="round prev" aria-label="Previous model"><svg><use href="#right"/></svg></button>
+<div class="modes" id="split" role="group" aria-label="Comparison mode">
+<button data-mode="gray"><i class="ball"></i>Gray</button>
+<button data-mode="split"><svg><use href="#compare"/></svg>Compare</button>
+<button data-mode="paint"><i class="ball color"></i>Textured</button>
+</div>
+<button class="round next" aria-label="Next model"><svg><use href="#right"/></svg></button>
+</div></dialog>
+<dialog id="about" aria-labelledby="abtitle"><button class="round close" aria-label="Close about"><svg><use href="#cross"/></svg></button>
+<div class="kicker"><i></i>3D Artist</div>
+<h2 id="abtitle">Xaler</h2>
+<p>I make weapons, props and environments for Roblox in Blender. My work ranges from individual blades and spellbooks to full game lobbies and castles.</p>
+<p>Open any model and drag the divider to see how the geometry and textures work together.</p>
+<a class="git" href="https://github.com/Xa1ler" target="_blank" rel="noopener">GitHub <svg><use href="#out"/></svg></a></dialog>
+</body></html>
