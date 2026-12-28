@@ -10,7 +10,6 @@ const projects=[
  ['cinder','Cinder','Dagger',1,20384,-32,'#582820'],
  ['katana','Flame Katana','Katana & sheath',1,23784,-25,'#46303a'],
  ['twin','Frost Twins','Twin daggers',1,25216,-19,'#2d4051'],
- ['lift','Queue Lift','Lift platform',2],
  ['town','Anime City','Map render',3],
  ['town-rooftops','City Rooftops','Map render',3],
  ['town-avenue','City Avenue','Map render',3],
