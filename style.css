@@ -1,6 +1,7 @@
 @font-face{font-family:Inter;src:url(fonts/inter.woff2);font-weight:100 900;font-display:swap}
 @font-face{font-family:Barlow;src:url(fonts/barlow.woff2);font-weight:800;font-style:italic;font-display:swap}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 :root{color-scheme:dark;--accent:#ff653c;--fg:#faf9f7;--dim:#a09e9c;--edge:#ffffff19;--base:#0e0e10}
 html{scroll-behavior:smooth;scroll-padding-top:18px}
 body{margin:0;background:var(--base);font:500 14px/1.5 Inter,Arial,sans-serif;color:var(--fg);-webkit-font-smoothing:antialiased}
@@ -71,8 +72,9 @@ p{margin:0}
 .twin .pic img{width:82%}
 .solstice .pic img{width:91%;top:-6%}
 .gray .pic{--tone:#404045!important}
-.more{position:absolute;right:15px;top:15px;color:#fffd;display:grid;place-items:center;z-index:2;border-radius:7px;width:30px;height:30px;background:#1111165e}
+.more{position:absolute;right:15px;top:15px;color:#fffd;display:grid;place-items:center;z-index:2;border-radius:7px;width:30px;height:30px;background:#111116c4}
 .more svg{width:16px;height:16px}
+.more b{font-size:11px;line-height:1}
 .label{padding:16px 18px 17px;display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid #ffffff0a}
 .label strong{font-size:17px;font-weight:650;letter-spacing:-.025em}
 .label small{font-size:12px;color:#a5a5ac}
@@ -95,6 +97,9 @@ dialog::backdrop{background:#050509df;backdrop-filter:blur(8px)}
 .stage input{opacity:0;cursor:ew-resize;margin:0;touch-action:pan-y}
 .stage:has(input:focus-visible) .line i{outline:3px solid var(--accent)}
 .stage.static input,.stage.static .line{display:none}
+#solid,#clip{display:none;position:absolute;inset:0;width:100%;height:100%}
+.solid #solid,.clip #clip{display:block}
+.solid .plate,.clip .plate{display:none}
 #about{padding:44px;width:min(92%,480px)}
 #about .close{position:absolute;right:20px;top:18px}
 #about h2{margin:16px 0 20px}

@@ -1,6 +1,8 @@
 const $=q=>document.querySelector(q);
 const projects=[
- // key, title, type, group, triangle count for standalone assets, rotation, card light
+ // key, title, type, group, triangle count for standalone assets, rotation, card light, has 3D file
+ // groups: 1 weapon, 2 prop, 3 image (art/key.webp), 4 video (art/key.mp4 + cover art/key.webp)
+ // 3D file is art/key.glb
  ['solstice','Solstice','Sword',1,13678,-23,'#4c3924'],
  ['grimoire','Tidal Grimoire','Spellbook',2,27944,-8,'#273b52'],
  ['eclipse','Eclipse','Dagger',1,16636,23,'#4a242a'],
@@ -9,10 +11,10 @@ const projects=[
  ['katana','Flame Katana','Katana & sheath',1,23784,-25,'#46303a'],
  ['twin','Frost Twins','Twin daggers',1,25216,-19,'#2d4051'],
  ['lift','Queue Lift','Lift platform',2]
-].map(([key,title,type,group,count,angle=0,tone])=>({key,title,type,group,count,angle,tone}));
+].map(([key,title,type,group,count,angle=0,tone,glb])=>({key,title,type,group,count,angle,tone,glb,media:group>2}));
 const features=['cinder','solstice','eclipse'].map(k=>projects.find(p=>p.key===k));
-const img=(p,gray=false)=>'art/'+p.key+(gray?'-clay':'')+'.webp';
-const meta=p=>p.type+'<i></i>'+(p.count?p.count.toLocaleString('en-US')+' tris':'Blender');
+const img=(p,gray=false)=>'art/'+p.key+(gray&&!p.media?'-clay':'')+'.webp';
+const meta=p=>p.type+'<i></i>'+(p.count?p.count.toLocaleString('en-US')+' tris':['Blender','Image','Video'][Math.max(0,p.group-2)]);
 let active=0,filter=0,gray=false,current,list=projects;
 const viewer=$('#viewer'),slider=$('.stage input');
 function select(group,value){group.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.mode===String(value))))}
@@ -36,12 +38,13 @@ function gallery(){
  btn.className='card '+p.key+(!p.count?' scenery':'');
  btn.style.setProperty('--turn',p.angle+'deg');
  if(p.tone)btn.style.setProperty('--tone',p.tone);
- btn.innerHTML='<span class="pic"><img src="'+img(p,gray)+'" loading="'+(i>5?'lazy':'eager')+'" alt=""><span class="more"><svg><use href="#expand"/></svg></span></span><span class="label"><strong>'+p.title+'</strong><small>'+p.type+'</small></span>';
- btn.onclick=()=>openModel(p,gray?100:0);
+ btn.innerHTML='<span class="pic"><img src="'+img(p,gray)+'" loading="'+(i>5?'lazy':'eager')+'" alt=""><span class="more">'+(p.glb?'<b>3D</b>':'<svg><use href="#'+(p.group===4?'play':'expand')+'"/></svg>')+'</span></span><span class="label"><strong>'+p.title+'</strong><small>'+p.type+'</small></span>';
+ btn.onclick=()=>openModel(p,gray?100:p.glb?'3d':0);
  return btn;
  }));
 }
-['All models','Weapons','Props'].forEach((name,i)=>{
+['All','Weapons','Props','Images','Videos'].forEach((name,i)=>{
+ if(i&&!projects.some(p=>p.group===i))return;
  const btn=document.createElement('button');
  btn.innerHTML=name+'<span class="count">'+projects.filter(p=>!i||i===p.group).length+'</span>';
  btn.dataset.mode=i;btn.onclick=()=>{filter=i;gallery()};$('#filters').append(btn);
@@ -53,16 +56,31 @@ $('#surface').onclick=e=>{
 };
 let mode=50;
 function split(x){
- mode=x;slider.value=x;
- const opt=x===100?'gray':x===0?'paint':'split';
- $('.stage').style.setProperty('--split',x+'%');
+ mode=x;
+ const opt=x==='3d'?x:x===100?'gray':x===0?'paint':'split';
+ $('.stage').classList.toggle('solid',opt==='3d');
+ if(opt==='3d')show3d();
+ else{slider.value=x;$('.stage').style.setProperty('--split',x+'%')}
  $('.stage').classList.toggle('static',opt!=='split');
  select($('#split'),opt);
 }
+function show3d(){
+ const key=current.key,view=$('#solid');
+ const failed=()=>{if(mode==='3d'&&current.key===key)split(0)};
+ view.onerror=failed;view.setAttribute('alt',current.title+' in 3D');
+ view.setAttribute('poster',img(current));view.setAttribute('src','art/'+key+'.glb');
+ view.toggleAttribute('auto-rotate',!matchMedia('(prefers-reduced-motion:reduce)').matches);
+ import('https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js').catch(failed);
+}
 function openModel(p,x){
+ if(p.media)x=0;else if(x==='3d'&&!p.glb)x=50;
  current=p;$('#modelname').textContent=p.title;$('#spec').innerHTML=meta(p);
  $('#paint').src=img(p);$('#plain').src=img(p,true);
- $('#plain').alt=p.title+' gray model';$('#paint').alt=p.title+' textured model';
+ $('#plain').alt=p.title+' gray model';$('#paint').alt=p.title+(p.media?'':' textured model');
+ const clip=$('#clip'),video=p.group===4;
+ $('.stage').classList.toggle('clip',video);
+ if(video){clip.poster=img(p);clip.src='art/'+p.key+'.mp4'}else{clip.removeAttribute('src');clip.load()}
+ $('#split').hidden=p.media;$('#split [data-mode="3d"]').hidden=!p.glb;
  $('.stage').classList.toggle('wide',!p.count);
  split(x);
  if(!viewer.open)viewer.showModal();
@@ -73,7 +91,7 @@ function cycle(delta){
 }
 $('#split').onclick=e=>{
  const b=e.target.closest('button');if(!b)return;
- split({gray:100,split:50,paint:0}[b.dataset.mode])
+ split({gray:100,split:50,paint:0,'3d':'3d'}[b.dataset.mode])
 };
 slider.oninput=()=>{
  const v=Number(slider.value);mode=v;
@@ -85,6 +103,7 @@ $('#viewer .next').onclick=()=>cycle(1);
 $('#viewer .prev').onclick=()=>cycle(-1);
 $('#inspect').onclick=$('#showpiece').onclick=()=>openModel(features[active],50);
 $('#bio').onclick=()=>$('#about').showModal();
+viewer.onclose=()=>$('#clip').pause();
 document.querySelectorAll('dialog').forEach(dialog=>{
  dialog.querySelector('.close').onclick=()=>dialog.close();
  dialog.onclick=e=>{
@@ -94,7 +113,7 @@ document.querySelectorAll('dialog').forEach(dialog=>{
  };
 });
 document.onkeydown=e=>{
- if(e.target===slider||$('#about').open)return;
+ if(e.target===slider||e.target.matches('video,model-viewer')||$('#about').open)return;
  const dir=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
  if(dir){if(viewer.open)cycle(dir);else if(scrollY<300)feature(dir)}
 };
