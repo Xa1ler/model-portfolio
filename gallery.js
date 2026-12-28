@@ -17,11 +17,8 @@ const projects=[
  ['town-skyline','City Skyline','Map render',3],
  ['town-sunset','City Sunset','Map render',3],
  ['town-street','City Street','Map render',3],
- ['beyond-trailer','Beyond Humanity','Trailer',4],
  ['beyond-walls','Three Walls','Roblox map',3],
- ['beyond-castle','Castle Town','Roblox map',3],
  ['beyond-street','Main Street','Roblox map',3],
- ['beyond-clock','Clock Tower','Roblox map',3],
  ['beyond-windmill','Windmill','Roblox map',3],
  ['beyond-lake','Lake Wall','Roblox map',3]
 ].map(([key,title,type,group,count,angle=0,tone,glb])=>({key,title,type,group,count,angle,tone,glb,media:group>2}));
