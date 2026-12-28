@@ -10,7 +10,20 @@ const projects=[
  ['cinder','Cinder','Dagger',1,20384,-32,'#582820'],
  ['katana','Flame Katana','Katana & sheath',1,23784,-25,'#46303a'],
  ['twin','Frost Twins','Twin daggers',1,25216,-19,'#2d4051'],
- ['lift','Queue Lift','Lift platform',2]
+ ['lift','Queue Lift','Lift platform',2],
+ ['town','Anime City','Map render',3],
+ ['town-rooftops','City Rooftops','Map render',3],
+ ['town-avenue','City Avenue','Map render',3],
+ ['town-skyline','City Skyline','Map render',3],
+ ['town-sunset','City Sunset','Map render',3],
+ ['town-street','City Street','Map render',3],
+ ['beyond-trailer','Beyond Humanity','Trailer',4],
+ ['beyond-walls','Three Walls','Roblox map',3],
+ ['beyond-castle','Castle Town','Roblox map',3],
+ ['beyond-street','Main Street','Roblox map',3],
+ ['beyond-clock','Clock Tower','Roblox map',3],
+ ['beyond-windmill','Windmill','Roblox map',3],
+ ['beyond-lake','Lake Wall','Roblox map',3]
 ].map(([key,title,type,group,count,angle=0,tone,glb])=>({key,title,type,group,count,angle,tone,glb,media:group>2}));
 const features=['cinder','solstice','eclipse'].map(k=>projects.find(p=>p.key===k));
 const img=(p,gray=false)=>'art/'+p.key+(gray&&!p.media?'-clay':'')+'.webp';
